@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FeeCheck: broker fee reconciliation by Zaro Labs</title>
+<meta name="description" content="FeeCheck recomputes every line of your US futures broker statement against your rate card and the published exchange and regulatory fees. Early access.">
+<meta property="og:title" content="FeeCheck: broker fee reconciliation by Zaro Labs">
+<meta property="og:description" content="FeeCheck recomputes every line of your US futures broker statement against your rate card and the published exchange and regulatory fees. Early access.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="/assets/feecheck.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#0B7A55}a:hover{color:#075C40}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
+</style>
+</head>
+<body>
+<div style="font-family: Inter, sans-serif; color: #15161A; background: #F6F5F1; min-height: 100vh">
+
+<header style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="/" style="display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; color: #15161A; text-decoration: none; letter-spacing: -0.02em"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16" fill="none" stroke="#15161A" stroke-width="6"></circle><line x1="13" y1="37" x2="35" y2="11" stroke="#2B4BEE" stroke-width="6" stroke-linecap="round"></line></svg><span>Zaro<span style="font-weight: 400; color: #6B6D75"> Labs</span></span></a>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px">
+<a href="/aivis/" style="color: #4A4C55; text-decoration: none">aivis</a>
+<a href="/feecheck/" aria-current="page" style="color: #15161A; font-weight: 600; text-decoration: none">FeeCheck</a>
+<a href="mailto:nayan@zarolabs.in?subject=FeeCheck%20early%20access" style="background: #15161A; color: #FFFFFF; padding: 12px 18px; border-radius: 8px; text-decoration: none; font-weight: 600">Request early access</a>
+</nav>
+</header>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 80px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: center; gap: 12px"><svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6H36V42L32 39L28 42L24 39L20 42L16 39L12 42Z" fill="none" stroke="#15161A" stroke-width="4" stroke-linejoin="round"></path><path d="M17 23L22 28L31 18" fill="none" stroke="#0B7A55" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 500; letter-spacing: -0.02em">Fee<span style="font-weight: 700; color: #0B7A55">Check</span></span><span style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0B7A55">Broker fee reconciliation</span></div>
+<h1 style="margin: 0; font-size: clamp(38px, 8.5vw, 60px); line-height: 1.05; font-weight: 700; letter-spacing: -0.02em">Does your broker bill match your contract and the statute?</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #4A4C55; max-width: 580px">For prop firms and small funds trading US futures. FeeCheck recomputes every line of your monthly statement against your own rate card and the published exchange and regulatory fees, and lists every difference for your review.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<a href="mailto:nayan@zarolabs.in?subject=FeeCheck%20early%20access" style="background: #0B7A55; color: #FFFFFF; padding: 16px 24px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 16px">Request early access</a>
+<a href="#layers" style="color: #15161A; padding: 16px 8px; font-weight: 600; font-size: 16px">What it checks</a>
+</div>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 12px 32px rgba(21,22,26,0.06)">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<h3 style="margin: 0; font-size: 18px">Monthly exception report</h3>
+<span style="font-size: 13px; color: #5C5E66">Test month</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #5C5E66">Billed</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">$189,748</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #5C5E66">Exceptions found</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: #C2410C">$13,584</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #5C5E66">Statement lines</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">1,679</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #5C5E66">Of the bill</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">7.16%</span></div>
+</div>
+<div style="padding-top: 14px; border-top: 1px solid #EEECE6; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: #4A4C55">Volume tier not applied</span><span style="font-weight: 600">$11,386</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: #4A4C55">Micro contracts billed as full-size</span><span style="font-weight: 600">found</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: #4A4C55">NFA fee charged twice</span><span style="font-weight: 600">found</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: #4A4C55">Commission on busted trades</span><span style="font-weight: 600">found</span></div>
+
+</div>
+<p style="margin: 0; font-size: 12px; color: #6B6D75">Synthetic statement built from published CME and NFA fee schedules, with known errors planted. Every planted error was found, with no false positives.</p>
+</div>
+</section>
+
+<section id="layers" style="background: #FFFFFF; border-top: 1px solid #E2E0D8; border-bottom: 1px solid #E2E0D8">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 40px">
+<h2 style="margin: 0; font-size: clamp(28px, 5.5vw, 40px); letter-spacing: -0.01em">Three layers, checked line by line</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700; color: #0B7A55">01</span><h3 style="margin: 0; font-size: 20px">Statutory and exchange fees</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #4A4C55">NFA assessment, exchange and clearing fees, recomputed from the published schedule in force on each trade date.</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700; color: #0B7A55">02</span><h3 style="margin: 0; font-size: 20px">Your contracted commission</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #4A4C55">Every commission checked against your own rate card. Arithmetic only: we never judge whether your negotiated rate is fair.</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700; color: #0B7A55">03</span><h3 style="margin: 0; font-size: 20px">Volume tiers</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #4A4C55">Where the money usually hides: a tier your volume earned mid-month that the bill quietly never applied.</p></div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: clamp(28px, 5.5vw, 40px); letter-spacing: -0.01em">One error, compounding quietly</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A4C55">In the test month, the account crossed a volume threshold partway through. The commission kept pricing at the old tier for every line after it.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A4C55">That's the typical shape: not many small mistakes, but one systematic one that nobody re-adds by hand.</p>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700">937</span><span style="font-size: 14px; color: #4A4C55">lines priced at the old tier</span></div>
+<div style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700">$11,386</span><span style="font-size: 14px; color: #4A4C55">from that one error</span></div>
+<div style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700">84%</span><span style="font-size: 14px; color: #4A4C55">of all exceptions</span></div>
+</div>
+</section>
+
+<section style="background: #15161A; color: #F6F5F1">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 36px">What you get each month</h2>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 17px; line-height: 1.5; color: #D9D8D2">
+<li>An exception report: what was billed, what it should have been, and why</li>
+<li>A line-level spreadsheet to send to your FCM</li>
+<li>Each fee traced to its published source and effective date</li>
+<li>Findings worded as "exceptions for your review", never as accusations</li>
+</ul>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 36px">Good to know</h2>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 17px; line-height: 1.5; color: #D9D8D2">
+<li>US futures first. Equities and options fees are next</li>
+<li>We need your statements and your rate card, read only</li>
+<li>Membership and incentive programmes change exchange fees, so we confirm yours before the first run</li>
+<li>Early access: the figures above are from a test month, not a client</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px">
+<h2 style="margin: 0; font-size: clamp(30px, 6vw, 44px); letter-spacing: -0.01em; max-width: 760px">Check one month, free</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #4A4C55; max-width: 620px">Send one month's statement and your rate card. You'll get the exception report back, and decide from there.</p>
+<a href="mailto:nayan@zarolabs.in?subject=FeeCheck%20early%20access" style="background: #0B7A55; color: #FFFFFF; padding: 16px 28px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 17px">Request early access</a>
+</section>
+
+<footer style="border-top: 1px solid #E2E0D8">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #5C5E66">
+<span><strong style="color: #15161A">Zaro Labs</strong> · <a href="mailto:nayan@zarolabs.in">nayan@zarolabs.in</a></span>
+<span>2nd Main Rd, 10th B Cross Rd, Silver Springs Layout, Munnekolala, Bengaluru 560037, India</span>
+</div>
+</footer>
+
+</div>
+</body>
+</html>
